@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="950" viewBox="0 0 1400 950">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fbfbfd"/>
+      <stop offset="1" stop-color="#f0f4ff"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0b1220" flood-opacity="0.18"/>
+    </filter>
+
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22304a"/>
+    </marker>
+
+    <style>
+      .title { font: 700 28px "Segoe UI", Arial, sans-serif; fill: #0b1220; }
+      .subtitle { font: 400 14px "Segoe UI", Arial, sans-serif; fill: #344055; }
+      .laneTitle { font: 700 15px "Segoe UI", Arial, sans-serif; fill: #0b1220; }
+
+      .box { fill: #ffffff; stroke: #22304a; stroke-width: 2; rx: 14; filter: url(#shadow); }
+      .boxAlt { fill: #f7fbff; stroke: #22304a; stroke-width: 2; rx: 14; filter: url(#shadow); }
+      .diamond { fill: #ffffff; stroke: #22304a; stroke-width: 2; filter: url(#shadow); }
+      .lane { fill: rgba(255,255,255,0.55); stroke: rgba(34,48,74,0.35); stroke-width: 2; rx: 18; }
+
+      .text { font: 600 14px "Segoe UI", Arial, sans-serif; fill: #0b1220; }
+      .textSmall { font: 400 12px "Segoe UI", Arial, sans-serif; fill: #344055; }
+      .textMono { font: 600 12px Consolas, "Courier New", monospace; fill: #0b1220; }
+
+      .arrow { stroke: #22304a; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+      .arrowDashed { stroke: #22304a; stroke-width: 2.2; fill: none; stroke-dasharray: 6 6; marker-end: url(#arrow); }
+      .note { fill: #fff7e6; stroke: #b07a00; stroke-width: 2; rx: 12; filter: url(#shadow); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1400" height="950" fill="url(#bg)"/>
+
+  <text x="60" y="60" class="title">Блок-схема работы симулятора синхронизации 5G</text>
+  <text x="60" y="86" class="subtitle">По логике main.py / Sync5GSimulator: setup → цикл по времени → анализ → (опционально) визуализация</text>
+
+  <!-- Swimlanes -->
+  <rect x="50" y="120" width="1300" height="200" class="lane"/>
+  <text x="70" y="150" class="laneTitle">1) Запуск и выбор режима</text>
+
+  <rect x="50" y="345" width="1300" height="210" class="lane"/>
+  <text x="70" y="375" class="laneTitle">2) Настройка сценария (setup_scenario)</text>
+
+  <rect x="50" y="580" width="1300" height="240" class="lane"/>
+  <text x="70" y="610" class="laneTitle">3) Цикл симуляции по времени (run_simulation)</text>
+
+  <rect x="50" y="840" width="1300" height="80" class="lane"/>
+  <text x="70" y="870" class="laneTitle">4) Анализ и артефакты</text>
+
+  <!-- Lane 1: entry -->
+  <rect x="90" y="175" width="240" height="70" class="box"/>
+  <text x="210" y="205" text-anchor="middle" class="text">Старт</text>
+  <text x="210" y="228" text-anchor="middle" class="textMono">main.py</text>
+
+  <rect x="370" y="175" width="280" height="70" class="boxAlt"/>
+  <text x="510" y="205" text-anchor="middle" class="text">Парсинг аргументов</text>
+  <text x="510" y="228" text-anchor="middle" class="textSmall">scenario / duration / profile / visualize</text>
+
+  <polygon points="720,175 820,210 720,245 620,210" class="diamond"/>
+  <text x="720" y="205" text-anchor="middle" class="text">Запуск набора</text>
+  <text x="720" y="225" text-anchor="middle" class="text">экспериментов?</text>
+
+  <rect x="900" y="145" width="420" height="110" class="note"/>
+  <text x="1110" y="176" text-anchor="middle" class="text">Режимы</text>
+  <text x="1110" y="202" text-anchor="middle" class="textSmall">Один сценарий: run_single_scenario()</text>
+  <text x="1110" y="225" text-anchor="middle" class="textSmall">Набор ВКР: run_diploma_suite()</text>
+
+  <!-- Branch boxes -->
+  <rect x="600" y="260" width="240" height="55" class="boxAlt"/>
+  <text x="720" y="292" text-anchor="middle" class="text">run_diploma_suite()</text>
+
+  <rect x="860" y="260" width="240" height="55" class="boxAlt"/>
+  <text x="980" y="292" text-anchor="middle" class="text">run_single_scenario()</text>
+
+  <rect x="1120" y="260" width="200" height="55" class="box"/>
+  <text x="1220" y="292" text-anchor="middle" class="text">Создать</text>
+  <text x="1220" y="312" text-anchor="middle" class="textSmall">Sync5GSimulator(config)</text>
+
+  <!-- Arrows lane 1 -->
+  <path d="M330 210 L370 210" class="arrow"/>
+  <path d="M650 210 L620 210" class="arrow"/>
+  <path d="M820 210 L860 210" class="arrow"/>
+
+  <path d="M720 245 L720 260" class="arrow"/>
+  <text x="742" y="259" class="textSmall">да</text>
+  <path d="M720 210 L980 210" class="arrow"/>
+  <text x="846" y="203" class="textSmall">нет</text>
+
+  <path d="M840 288 L1120 288" class="arrow"/>
+  <path d="M1100 288 L1120 288" class="arrow"/>
+
+  <!-- Lane 2: setup_scenario -->
+  <rect x="90" y="405" width="260" height="70" class="boxAlt"/>
+  <text x="220" y="435" text-anchor="middle" class="text">Сгенерировать сценарий</text>
+  <text x="220" y="458" text-anchor="middle" class="textSmall">ScenarioGenerator.generate()</text>
+
+  <rect x="380" y="405" width="260" height="70" class="box"/>
+  <text x="510" y="435" text-anchor="middle" class="text">Создать output dir</text>
+  <text x="510" y="458" text-anchor="middle" class="textSmall">results/&lt;scenario&gt;_&lt;run_id&gt;_&lt;dur&gt;s</text>
+
+  <rect x="670" y="405" width="260" height="70" class="boxAlt"/>
+  <text x="800" y="435" text-anchor="middle" class="text">Собрать топологию</text>
+  <text x="800" y="458" text-anchor="middle" class="textSmall">NetworkTopology.add_node/add_link</text>
+
+  <rect x="960" y="405" width="260" height="70" class="box"/>
+  <text x="1090" y="435" text-anchor="middle" class="text">Создать часы и PTP</text>
+  <text x="1090" y="458" text-anchor="middle" class="textSmall">HighPrecisionClock + PTPClock</text>
+
+  <rect x="90" y="490" width="260" height="55" class="box"/>
+  <text x="220" y="522" text-anchor="middle" class="text">Сохранить config</text>
+  <text x="220" y="542" text-anchor="middle" class="textSmall">config.json</text>
+
+  <!-- Arrows lane 2 -->
+  <path d="M1320 288 L1320 440 L1220 440" class="arrow"/>
+  <path d="M350 440 L380 440" class="arrow"/>
+  <path d="M640 440 L670 440" class="arrow"/>
+  <path d="M930 440 L960 440" class="arrow"/>
+  <path d="M1090 475 L220 475 L220 490" class="arrow"/>
+
+  <!-- Lane 3: loop -->
+  <rect x="90" y="640" width="260" height="60" class="boxAlt"/>
+  <text x="220" y="670" text-anchor="middle" class="text">Инициализация цикла</text>
+  <text x="220" y="692" text-anchor="middle" class="textSmall">t=0, шаг=time_step</text>
+
+  <rect x="380" y="640" width="260" height="60" class="box"/>
+  <text x="510" y="670" text-anchor="middle" class="text">Обработать события</text>
+  <text x="510" y="692" text-anchor="middle" class="textSmall">gnss_loss / congestion / asymmetry…</text>
+
+  <rect x="670" y="640" width="260" height="60" class="boxAlt"/>
+  <text x="800" y="670" text-anchor="middle" class="text">Фоновый трафик</text>
+  <text x="800" y="692" text-anchor="middle" class="textSmall">generate_background_traffic()</text>
+
+  <rect x="960" y="640" width="260" height="60" class="box"/>
+  <text x="1090" y="670" text-anchor="middle" class="text">Обмен PTP</text>
+  <text x="1090" y="692" text-anchor="middle" class="textSmall">_exchange_ptp_messages()</text>
+
+  <rect x="90" y="720" width="260" height="60" class="box"/>
+  <text x="220" y="750" text-anchor="middle" class="text">Обновить часы</text>
+  <text x="220" y="772" text-anchor="middle" class="textSmall">clock.update(reference_error=offset)</text>
+
+  <rect x="380" y="720" width="260" height="60" class="boxAlt"/>
+  <text x="510" y="750" text-anchor="middle" class="text">Сбор метрик</text>
+  <text x="510" y="772" text-anchor="middle" class="textSmall">каждые N шагов: MetricsCollector</text>
+
+  <polygon points="760,720 840,750 760,780 680,750" class="diamond"/>
+  <text x="760" y="747" text-anchor="middle" class="text">t &lt; duration?</text>
+  <text x="760" y="768" text-anchor="middle" class="textSmall">продолжать</text>
+
+  <!-- Arrows lane 3 -->
+  <path d="M220 545 L220 640" class="arrow"/>
+  <path d="M350 670 L380 670" class="arrow"/>
+  <path d="M640 670 L670 670" class="arrow"/>
+  <path d="M930 670 L960 670" class="arrow"/>
+  <path d="M1090 700 L1090 750 L350 750" class="arrow"/>
+  <path d="M350 750 L380 750" class="arrow"/>
+  <path d="M640 750 L680 750" class="arrow"/>
+  <path d="M760 780 L760 810 L90 810 L90 670 L90 670" class="arrowDashed"/>
+  <text x="105" y="804" class="textSmall">следующий шаг</text>
+
+  <!-- Lane 4: results -->
+  <rect x="360" y="860" width="260" height="60" class="boxAlt"/>
+  <text x="490" y="890" text-anchor="middle" class="text">analyze_results()</text>
+  <text x="490" y="912" text-anchor="middle" class="textSmall">summary + compliance + pdv_stats</text>
+
+  <rect x="650" y="860" width="300" height="60" class="box"/>
+  <text x="800" y="890" text-anchor="middle" class="text">Сохранить артефакты</text>
+  <text x="800" y="912" text-anchor="middle" class="textSmall">results.json / metrics.csv / pdv_stats</text>
+
+  <rect x="980" y="860" width="320" height="60" class="boxAlt"/>
+  <text x="1140" y="890" text-anchor="middle" class="text">visualize_results() (опц.)</text>
+  <text x="1140" y="912" text-anchor="middle" class="textSmall">time_errors.png / mtie_analysis.png / report.html</text>
+
+  <!-- Arrows lane 4 -->
+  <path d="M760 720 L760 840 L360 840 L360 890" class="arrow"/>
+  <path d="M620 890 L650 890" class="arrow"/>
+  <path d="M950 890 L980 890" class="arrow"/>
+
+  <!-- Footer note -->
+  <text x="60" y="940" class="subtitle">Файл создан автоматически для документации: simulation_flowchart.svg</text>
+</svg>

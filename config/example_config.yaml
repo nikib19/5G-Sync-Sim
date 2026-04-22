@@ -1,0 +1,32 @@
+# Пример конфигурационного файла для симулятора
+
+simulation:
+  duration: 300  # 5 минут
+  time_step: 0.01  # 10 мс
+  scenario: "gnss_loss"
+  random_seed: 12345
+
+network:
+  traffic_intensity: 0.7  # Высокая нагрузка
+  background_traffic: true
+  pdv_model: "M/M/1"
+  default_latency: 0.0015  # 1.5 мс
+  default_asymmetry: 20e-9  # 20 нс
+
+clocks:
+  default_class: "Class C"
+  temperature_variation: true
+  holdover_enabled: true
+
+protocols:
+  ptp_profile: "G.8275.1"
+  ptp_enabled: true
+  synce_enabled: false
+  sync_interval: 0.125  # 8 Гц
+
+output:
+  save_metrics: true
+  generate_plots: true
+  generate_report: true
+  output_dir: "simulation_results"
+  log_level: "INFO"
